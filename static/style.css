@@ -1,0 +1,349 @@
+/* ============================= */
+/* GLOBAL */
+/* ============================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f2fb;
+    color: #333;
+}
+
+/* ============================= */
+/* HERO SECTION (WEBSITE HOME) */
+/* ============================= */
+
+.hero {
+    background: linear-gradient(135deg, #f6f3ff, #ede9fb);
+    padding: 90px 60px;
+}
+
+.hero-content {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-text h1 {
+    font-size: 42px;
+    color: #6a5acd;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.hero-text p {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.7;
+    max-width: 540px;
+}
+
+.hero-image img {
+    max-width: 440px;
+    filter: drop-shadow(0px 10px 20px rgba(0,0,0,0.1));
+}
+
+/* ============================= */
+/* HOW IT WORKS */
+/* ============================= */
+
+.how-it-works {
+    background: #ffffff;
+    padding: 80px 60px;
+    text-align: center;
+}
+
+.how-it-works h2 {
+    font-size: 32px;
+    color: #6a5acd;
+    margin-bottom: 55px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 35px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.step {
+    background: #f6f4fd;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.step:hover {
+    transform: translateY(-6px);
+}
+
+.step h3 {
+    color: #6a5acd;
+    margin-bottom: 10px;
+}
+
+/* ============================= */
+/* DASHBOARD LAYOUT */
+/* ============================= */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    width: 240px;
+    background: #e6e0f8;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.logo h2 {
+    margin: 0;
+    color: #6a5acd;
+    letter-spacing: 0.5px;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li {
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.menu li:hover {
+    background: #d6ccf5;
+}
+
+.menu .active {
+    background: #cbbcf6;
+    font-weight: bold;
+}
+
+/* ================= MAIN AREA ================= */
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar {
+    background: #ffffff;
+    padding: 22px 30px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.05);
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 22px;
+    color: #6a5acd;
+}
+
+/* ================= CONTENT ================= */
+
+.content {
+    padding: 35px;
+    overflow-y: auto;
+}
+
+/* ================= CARDS ================= */
+
+.card {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0px 12px 28px rgba(0,0,0,0.06);
+    margin-bottom: 32px;
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 22px;
+    color: #6a5acd;
+}
+
+/* ================= BUTTONS ================= */
+
+.primary-btn {
+    margin-top: 15px;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 10px;
+    background: #7b68ee;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.primary-btn:hover {
+    background: #6a5acd;
+}
+
+/* PDF Button (New) */
+.pdf-btn {
+    background: #ffffff;
+    color: #6a5acd;
+    border: 2px solid #6a5acd;
+    margin-left: 12px;
+}
+
+.pdf-btn:hover {
+    background: #6a5acd;
+    color: white;
+}
+
+/* ================= FILE UPLOAD ================= */
+
+input[type="file"] {
+    display: none;
+}
+
+.custom-file-upload {
+    display: inline-block;
+    padding: 10px 22px;
+    background: #7b68ee;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.custom-file-upload:hover {
+    background: #6a5acd;
+}
+
+.file-name {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+/* ================= REPORT ================= */
+
+.report-card {
+    border-left: 6px solid #7b68ee;
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ================= STATUS BADGE ================= */
+
+.status-badge {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    color: white;
+}
+
+.status-pass {
+    background: #28a745;
+}
+
+.status-fail {
+    background: #dc3545;
+}
+
+/* ================= METRICS GRID ================= */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin-top: 15px;
+}
+
+.metric {
+    background: #f6f4fd;
+    padding: 16px;
+    border-radius: 14px;
+}
+
+.metric span {
+    display: block;
+    font-size: 13px;
+    color: #777;
+}
+
+.metric strong {
+    font-size: 18px;
+    color: #6a5acd;
+}
+
+/* ================= FINAL SCORE ================= */
+
+.final-score-box {
+    margin-top: 30px;
+    padding: 22px;
+    background: #ede9fb;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.final-score {
+    font-size: 38px;
+    font-weight: bold;
+    color: #6a5acd;
+    margin: 12px 0;
+}
+
+/* ================= VIEWER ================= */
+
+.viewer-section {
+    margin-top: 35px;
+}
+
+#viewer {
+    width: 100%;
+    height: 520px;
+    border-radius: 14px;
+    background: #f6f4fd;
+    margin-top: 15px;
+}
+
+/* ================= SCROLLBAR ================= */
+
+.content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.content::-webkit-scrollbar-thumb {
+    background: #cbbcf6;
+    border-radius: 10px;
+}

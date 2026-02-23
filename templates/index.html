@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI-Powered 3D Digital Inspection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>AI-Powered 3D Digital Inspection System</h1>
+            <p>
+                Intelligent inspection platform for 3D reconstruction and
+                AI-based geometric analysis.
+            </p>
+            <a href="#inspection" class="primary-btn">Launch Workspace</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= WORKSPACE ================= -->
+<section id="inspection" class="dashboard">
+
+<div class="main" style="margin-left:0;width:100%">
+
+<div class="topbar">
+    <h1>Inspection Workspace</h1>
+</div>
+
+<div class="content">
+
+<!-- ================= STEP 1: PHOTO UPLOAD ================= -->
+<div class="card">
+    <h2>Step 1: Upload Image Dataset</h2>
+
+    <form action="/upload_photos" method="post" enctype="multipart/form-data">
+        <label for="photo-upload" class="custom-file-upload">
+            Select Photo Folder
+        </label>
+
+        <input id="photo-upload" type="file" name="photos" multiple webkitdirectory required>
+
+        <div id="photo-file-name" class="file-name">
+            No folder selected
+        </div>
+
+        <button type="submit" class="primary-btn">
+            Generate 3D Model
+        </button>
+    </form>
+</div>
+
+<!-- ================= STEP 2: OBJ UPLOAD ================= -->
+<div class="card">
+    <h2>Step 2: Upload 3D Model (.OBJ)</h2>
+
+    <form action="/analyze" method="post" enctype="multipart/form-data">
+        <label for="obj-upload" class="custom-file-upload">
+            Upload OBJ File
+        </label>
+
+        <input id="obj-upload" type="file" name="file" accept=".obj" required>
+
+        <div id="obj-file-name" class="file-name">
+            No file selected
+        </div>
+
+        <button type="submit" class="primary-btn">
+            Run AI Inspection
+        </button>
+    </form>
+</div>
+
+{% if length %}
+
+<!-- ================= INSPECTION REPORT ================= -->
+<div class="card report-card">
+
+    <div class="report-header">
+        <h2>AI Inspection Report</h2>
+        <div class="status-badge 
+            {% if status == 'PASS' %}status-pass{% else %}status-fail{% endif %}">
+            {{ status }}
+        </div>
+    </div>
+
+    <div class="report-section">
+        <h3>Dimensional Analysis</h3>
+        <div class="metrics-grid">
+            <div class="metric">Measured Length: {{ length }} mm</div>
+            <div class="metric">Ideal Length: {{ ideal_length }} mm</div>
+            <div class="metric">Measured Width: {{ width }} mm</div>
+            <div class="metric">Ideal Width: {{ ideal_width }} mm</div>
+            <div class="metric">Measured Height: {{ height }} mm</div>
+            <div class="metric">Ideal Height: {{ ideal_height }} mm</div>
+        </div>
+    </div>
+
+    <div class="report-section">
+        <h3>Surface Quality</h3>
+        <strong>{{ surface_score }}/100</strong>
+    </div>
+
+    <div class="report-section">
+        <h3>Symmetry Score</h3>
+        <strong>{{ symmetry_score }}/100</strong>
+    </div>
+
+    <div class="final-score-box">
+        <h3>Overall Health</h3>
+        <div class="final-score">{{ health_score }}/100</div>
+        <p>{{ condition }}</p>
+    </div>
+
+</div>
+
+<!-- ================= 3D VIEWER ================= -->
+<div class="viewer-section">
+    <h3>3D Model Visualization</h3>
+    <div id="viewer"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="{{ url_for('static', filename='viewer.js') }}"></script>
+
+<script>
+    loadModel("/uploads/{{ model_path }}");
+</script>
+
+{% endif %}
+
+</div>
+</div>
+</section>
+
+<!-- ================= FILE NAME DISPLAY SCRIPT ================= -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // STEP 1: IMAGE FOLDER NAME + COUNT
+    const photoInput = document.getElementById("photo-upload");
+    const photoDisplay = document.getElementById("photo-file-name");
+
+    if (photoInput) {
+        photoInput.addEventListener("change", function () {
+            if (this.files.length > 0) {
+                let folderName = "Selected Folder";
+                if (this.files[0].webkitRelativePath) {
+                    folderName = this.files[0].webkitRelativePath.split("/")[0];
+                }
+
+                photoDisplay.innerHTML =
+                    "<strong>Folder:</strong> " + folderName +
+                    "<br><strong>Total Images:</strong> " + this.files.length;
+            } else {
+                photoDisplay.textContent = "No folder selected";
+            }
+        });
+    }
+
+    // STEP 2: OBJ FILE NAME
+    const objInput = document.getElementById("obj-upload");
+    const objDisplay = document.getElementById("obj-file-name");
+
+    if (objInput) {
+        objInput.addEventListener("change", function () {
+            if (this.files.length > 0) {
+                objDisplay.innerHTML =
+                    "<strong>Selected File:</strong> " + this.files[0].name;
+            } else {
+                objDisplay.textContent = "No file selected";
+            }
+        });
+    }
+
+});
+</script>
+
+</body>
+</html>
